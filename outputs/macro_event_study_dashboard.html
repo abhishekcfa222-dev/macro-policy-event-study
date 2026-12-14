@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Macro Policy Event Study: RBI MPC &amp; US FOMC</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; margin: 0; background: #f8fafc; color: #0f172a; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 32px 24px; }
+    .header { background: linear-gradient(135deg, #0f172a, #1e3a8a); color: #fff; padding: 28px 32px; border-radius: 12px; margin-bottom: 20px; }
+    .header h1 { margin: 0 0 8px; font-size: 24px; }
+    .header p { margin: 0; color: #cbd5e1; font-size: 14px; }
+    .section { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 20px 24px; margin-bottom: 20px; }
+    h2 { margin: 0 0 12px; font-size: 17px; color: #1e293b; border-bottom: 1px solid #e2e8f0; padding-bottom: 8px; }
+    table.data-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    table.data-table th { background: #1e3a8a; color: #fff; text-align: left; padding: 8px 10px; }
+    table.data-table td { padding: 7px 10px; border-bottom: 1px solid #e2e8f0; }
+    table.data-table tr:nth-child(even) { background: #f8fafc; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>Macro Policy Event Study: RBI MPC &amp; US FOMC vs. India VIX</h1>
+      <p>24 Policy Announcements &bull; Pre-Event IV Build-up &bull; Post-Announcement IV Crush &amp; Straddle Calibration</p>
+    </div>
+
+    <div class="section">
+      <h2>Central Bank Event-Study Statistical Summary</h2>
+      <table class="dataframe data-table">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Central Bank</th>
+      <th>Events</th>
+      <th>Avg Pre-Event IV Build-up (pts)</th>
+      <th>Avg Post-Event IV Crush (pts)</th>
+      <th>IV Crush t-stat</th>
+      <th>IV Crush p-value</th>
+      <th>Avg Implied Move (%)</th>
+      <th>Avg Realized Move (%)</th>
+      <th>Short Straddle Win Rate (%)</th>
+      <th>Avg Short Straddle PnL (%)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>RBI_MPC</td>
+      <td>12</td>
+      <td>1.38</td>
+      <td>2.11</td>
+      <td>18.54</td>
+      <td>0.0</td>
+      <td>1.55</td>
+      <td>0.65</td>
+      <td>91.7</td>
+      <td>34.45</td>
+    </tr>
+    <tr>
+      <td>US_FOMC</td>
+      <td>12</td>
+      <td>0.98</td>
+      <td>2.08</td>
+      <td>29.47</td>
+      <td>0.0</td>
+      <td>1.41</td>
+      <td>0.75</td>
+      <td>91.7</td>
+      <td>29.73</td>
+    </tr>
+  </tbody>
+</table>
+    </div>
+
+    
+    <div class="section">
+      <h2>Average India VIX Path Around Policy Announcements (T-5 to T+5, Change from T-5)</h2>
+      <svg viewBox="0 0 960 260" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+        <rect x="64" y="6" width="12" height="12" rx="2" fill="#2563eb"/><text x="80" y="16" font-size="11.5" fill="#1e293b">RBI_MPC</text><rect x="204" y="6" width="12" height="12" rx="2" fill="#d97706"/><text x="220" y="16" font-size="11.5" fill="#1e293b">US_FOMC</text><line x1="64" y1="226.0" x2="936" y2="226.0" stroke="#e2e8f0" stroke-width="1"/><text x="56" y="230.0" text-anchor="end" font-size="11" fill="#64748b">-1.52</text><line x1="64" y1="176.5" x2="936" y2="176.5" stroke="#e2e8f0" stroke-width="1"/><text x="56" y="180.5" text-anchor="end" font-size="11" fill="#64748b">-0.72</text><line x1="64" y1="127.0" x2="936" y2="127.0" stroke="#e2e8f0" stroke-width="1"/><text x="56" y="131.0" text-anchor="end" font-size="11" fill="#64748b">+0.08</text><line x1="64" y1="77.5" x2="936" y2="77.5" stroke="#e2e8f0" stroke-width="1"/><text x="56" y="81.5" text-anchor="end" font-size="11" fill="#64748b">+0.89</text><line x1="64" y1="28.0" x2="936" y2="28.0" stroke="#e2e8f0" stroke-width="1"/><text x="56" y="32.0" text-anchor="end" font-size="11" fill="#64748b">+1.69</text><line x1="500.0" y1="28" x2="500.0" y2="226" stroke="#dc2626" stroke-dasharray="4,3" stroke-width="1.5"/><text x="500.0" y="246" text-anchor="middle" font-size="11" fill="#dc2626">T=0 (Policy Day)</text><polyline fill="none" stroke="#2563eb" stroke-width="2.4" points="64.0,132.2 151.2,112.9 238.4,91.9 325.6,70.1 412.8,47.2 500.0,125.2 587.2,177.3 674.4,182.9 761.6,184.0 848.8,183.4 936.0,179.8"/><polyline fill="none" stroke="#d97706" stroke-width="2.4" points="64.0,132.2 151.2,117.9 238.4,102.5 325.6,87.4 412.8,71.5 500.0,148.3 587.2,200.1 674.4,202.0 761.6,202.6 848.8,206.8 936.0,203.9"/>
+      </svg>
+    </div>
+    
+
+    <div class="section">
+      <h2>Event-by-Event Breakdown (Implied vs. Realized Move &amp; IV Crush)</h2>
+      <table class="dataframe data-table">
+  <thead>
+    <tr style="text-align: right;">
+      <th>event_id</th>
+      <th>central_bank</th>
+      <th>event_date</th>
+      <th>rate_decision_bps</th>
+      <th>surprise_bps</th>
+      <th>vix_t_minus_5</th>
+      <th>vix_t_minus_1</th>
+      <th>vix_t_plus_1</th>
+      <th>iv_buildup_pts</th>
+      <th>iv_crush_pts</th>
+      <th>implied_move_pct</th>
+      <th>realized_move_pct</th>
+      <th>short_straddle_pnl_pct</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>RBI_MPC_2024-02-08</td>
+      <td>RBI_MPC</td>
+      <td>2024-02-08</td>
+      <td>-25</td>
+      <td>0</td>
+      <td>13.98</td>
+      <td>15.68</td>
+      <td>13.49</td>
+      <td>1.70</td>
+      <td>2.19</td>
+      <td>1.51</td>
+      <td>0.08</td>
+      <td>51.76</td>
+    </tr>
+    <tr>
+      <td>US_FOMC_2024-03-07</td>
+      <td>US_FOMC</td>
+      <td>2024-03-07</td>
+      <td>0</td>
+      <td>0</td>
+      <td>13.60</td>
+      <td>14.70</td>
+      <td>12.50</td>
+      <td>1.10</td>
+      <td>2.20</td>
+      <td>1.41</td>
+      <td>0.31</td>
+      <td>44.31</td>
+    </tr>
+    <tr>
+      <td>RBI_MPC_2024-04-04</td>
+      <td>RBI_MPC</td>
+      <td>2024-04-04</td>
+      <td>0</td>
+      <td>0</td>
+      <td>12.73</td>
+      <td>14.13</td>
+      <td>11.59</td>
+      <td>1.40</td>
+      <td>2.54</td>
+      <td>1.36</td>
+      <td>1.28</td>
+      <td>13.89</td>
+    </tr>
+    <tr>
+      <td>US_FOMC_2024-05-02</td>
+      <td>US_FOMC</td>
+      <td>2024-05-02</td>
+      <td>0</td>
+      <td>0</td>
+      <td>14.39</td>
+      <td>15.49</td>
+      <td>13.44</td>
+      <td>1.10</td>
+      <td>2.05</td>
+      <td>1.49</td>
+      <td>0.60</td>
+      <td>35.18</td>
+    </tr>
+    <tr>
+      <td>RBI_MPC_2024-05-30</td>
+      <td>RBI_MPC</td>
+      <td>2024-05-30</td>
+      <td>-25</td>
+      <td>0</td>
+      <td>15.03</td>
+      <td>16.42</td>
+      <td>14.41</td>
+      <td>1.39</td>
+      <td>2.01</td>
+      <td>1.58</td>
+      <td>0.34</td>
+      <td>43.38</td>
+    </tr>
+    <tr>
+      <td>US_FOMC_2024-06-27</td>
+      <td>US_FOMC</td>
+      <td>2024-06-27</td>
+      <td>-25</td>
+      <td>0</td>
+      <td>13.86</td>
+      <td>14.73</td>
+      <td>12.29</td>
+      <td>0.87</td>
+      <td>2.44</td>
+      <td>1.42</td>
+      <td>0.49</td>
+      <td>40.11</td>
+    </tr>
+    <tr>
+      <td>RBI_MPC_2024-07-25</td>
+      <td>RBI_MPC</td>
+      <td>2024-07-25</td>
+      <td>0</td>
+      <td>0</td>
+      <td>13.88</td>
+      <td>15.23</td>
+      <td>12.68</td>
+      <td>1.35</td>
+      <td>2.55</td>
+      <td>1.47</td>
+      <td>0.52</td>
+      <td>40.38</td>
+    </tr>
+    <tr>
+      <td>US_FOMC_2024-08-22</td>
+      <td>US_FOMC</td>
+      <td>2024-08-22</td>
+      <td>-25</td>
+      <td>0</td>
+      <td>13.16</td>
+      <td>14.08</td>
+      <td>12.07</td>
+      <td>0.92</td>
+      <td>2.01</td>
+      <td>1.35</td>
+      <td>0.65</td>
+      <td>31.39</td>
+    </tr>
+    <tr>
+      <td>RBI_MPC_2024-09-19</td>
+      <td>RBI_MPC</td>
+      <td>2024-09-19</td>
+      <td>0</td>
+      <td>0</td>
+      <td>16.07</td>
+      <td>17.49</td>
+      <td>15.63</td>
+      <td>1.42</td>
+      <td>1.86</td>
+      <td>1.68</td>
+      <td>0.30</td>
+      <td>44.12</td>
+    </tr>
+    <tr>
+      <td>US_FOMC_2024-10-17</td>
+      <td>US_FOMC</td>
+      <td>2024-10-17</td>
+      <td>0</td>
+      <td>-25</td>
+      <td>12.64</td>
+      <td>13.61</td>
+      <td>11.86</td>
+      <td>0.97</td>
+      <td>1.75</td>
+      <td>1.31</td>
+      <td>0.54</td>
+      <td>32.95</td>
+    </tr>
+    <tr>
+      <td>RBI_MPC_2024-11-14</td>
+      <td>RBI_MPC</td>
+      <td>2024-11-14</td>
+      <td>0</td>
+      <td>25</td>
+      <td>16.25</td>
+      <td>17.53</td>
+      <td>15.69</td>
+      <td>1.28</td>
+      <td>1.84</td>
+      <td>1.69</td>
+      <td>2.06</td>
+      <td>-2.81</td>
+    </tr>
+    <tr>
+      <td>US_FOMC_2024-12-12</td>
+      <td>US_FOMC</td>
+      <td>2024-12-12</td>
+      <td>0</td>
+      <td>0</td>
+      <td>13.02</td>
+      <td>13.91</td>
+      <td>12.11</td>
+      <td>0.89</td>
+      <td>1.80</td>
+      <td>1.34</td>
+      <td>1.08</td>
+      <td>15.53</td>
+    </tr>
+    <tr>
+      <td>RBI_MPC_2025-01-09</td>
+      <td>RBI_MPC</td>
+      <td>2025-01-09</td>
+      <td>-25</td>
+      <td>0</td>
+      <td>15.37</td>
+      <td>16.85</td>
+      <td>14.52</td>
+      <td>1.48</td>
+      <td>2.33</td>
+      <td>1.62</td>
+      <td>0.34</td>
+      <td>45.54</td>
+    </tr>
+    <tr>
+      <td>US_FOMC_2025-02-06</td>
+      <td>US_FOMC</td>
+      <td>2025-02-06</td>
+      <td>-25</td>
+      <td>0</td>
+      <td>15.16</td>
+      <td>16.01</td>
+      <td>13.82</td>
+      <td>0.85</td>
+      <td>2.19</td>
+      <td>1.54</td>
+      <td>0.29</td>
+      <td>45.67</td>
+    </tr>
+    <tr>
+      <td>RBI_MPC_2025-03-06</td>
+      <td>RBI_MPC</td>
+      <td>2025-03-06</td>
+      <td>0</td>
+      <td>-25</td>
+      <td>13.91</td>
+      <td>15.10</td>
+      <td>13.95</td>
+      <td>1.19</td>
+      <td>1.15</td>
+      <td>1.45</td>
+      <td>0.46</td>
+      <td>33.62</td>
+    </tr>
+    <tr>
+      <td>US_FOMC_2025-04-03</td>
+      <td>US_FOMC</td>
+      <td>2025-04-03</td>
+      <td>0</td>
+      <td>0</td>
+      <td>12.59</td>
+      <td>13.49</td>
+      <td>11.77</td>
+      <td>0.90</td>
+      <td>1.72</td>
+      <td>1.30</td>
+      <td>0.09</td>
+      <td>48.20</td>
+    </tr>
+    <tr>
+      <td>RBI_MPC_2025-05-01</td>
+      <td>RBI_MPC</td>
+      <td>2025-05-01</td>
+      <td>0</td>
+      <td>0</td>
+      <td>15.93</td>
+      <td>17.18</td>
+      <td>15.16</td>
+      <td>1.25</td>
+      <td>2.02</td>
+      <td>1.65</td>
+      <td>0.06</td>
+      <td>51.48</td>
+    </tr>
+    <tr>
+      <td>US_FOMC_2025-05-29</td>
+      <td>US_FOMC</td>
+      <td>2025-05-29</td>
+      <td>-25</td>
+      <td>0</td>
+      <td>13.10</td>
+      <td>14.15</td>
+      <td>12.03</td>
+      <td>1.05</td>
+      <td>2.12</td>
+      <td>1.36</td>
+      <td>0.50</td>
+      <td>37.18</td>
+    </tr>
+    <tr>
+      <td>RBI_MPC_2025-06-26</td>
+      <td>RBI_MPC</td>
+      <td>2025-06-26</td>
+      <td>-25</td>
+      <td>0</td>
+      <td>14.04</td>
+      <td>15.32</td>
+      <td>12.91</td>
+      <td>1.28</td>
+      <td>2.41</td>
+      <td>1.47</td>
+      <td>1.00</td>
+      <td>24.85</td>
+    </tr>
+    <tr>
+      <td>US_FOMC_2025-07-24</td>
+      <td>US_FOMC</td>
+      <td>2025-07-24</td>
+      <td>0</td>
+      <td>0</td>
+      <td>12.92</td>
+      <td>14.01</td>
+      <td>11.98</td>
+      <td>1.09</td>
+      <td>2.03</td>
+      <td>1.35</td>
+      <td>1.98</td>
+      <td>-12.82</td>
+    </tr>
+    <tr>
+      <td>RBI_MPC_2025-08-21</td>
+      <td>RBI_MPC</td>
+      <td>2025-08-21</td>
+      <td>25</td>
+      <td>0</td>
+      <td>16.33</td>
+      <td>17.89</td>
+      <td>15.91</td>
+      <td>1.56</td>
+      <td>1.98</td>
+      <td>1.72</td>
+      <td>0.73</td>
+      <td>33.78</td>
+    </tr>
+    <tr>
+      <td>US_FOMC_2025-09-18</td>
+      <td>US_FOMC</td>
+      <td>2025-09-18</td>
+      <td>0</td>
+      <td>0</td>
+      <td>14.53</td>
+      <td>15.60</td>
+      <td>13.12</td>
+      <td>1.07</td>
+      <td>2.48</td>
+      <td>1.50</td>
+      <td>1.22</td>
+      <td>19.28</td>
+    </tr>
+    <tr>
+      <td>RBI_MPC_2025-10-16</td>
+      <td>RBI_MPC</td>
+      <td>2025-10-16</td>
+      <td>0</td>
+      <td>0</td>
+      <td>13.22</td>
+      <td>14.44</td>
+      <td>12.03</td>
+      <td>1.22</td>
+      <td>2.41</td>
+      <td>1.39</td>
+      <td>0.68</td>
+      <td>33.45</td>
+    </tr>
+    <tr>
+      <td>US_FOMC_2025-11-13</td>
+      <td>US_FOMC</td>
+      <td>2025-11-13</td>
+      <td>25</td>
+      <td>0</td>
+      <td>15.57</td>
+      <td>16.55</td>
+      <td>14.34</td>
+      <td>0.98</td>
+      <td>2.21</td>
+      <td>1.59</td>
+      <td>1.22</td>
+      <td>19.73</td>
+    </tr>
+  </tbody>
+</table>
+    </div>
+  </div>
+</body>
+</html>
